@@ -37,7 +37,12 @@ function moveFile($from, $to)
 {
     $uploaded = move_uploaded_file($from, $to);
     if ($uploaded) {
-        echo "File Uploaded Successfully";
+        echo "File Uploaded Successfully , Redirecting........";
+        echo "<scrpt> 
+        setTimeout(function(){
+            window.location.href = '/'
+        } , 1000)
+        </script>";
         exit;
     }
     echo "There was an error uploading the file, please try again";
