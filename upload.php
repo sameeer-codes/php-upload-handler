@@ -10,10 +10,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    echo '<pre>';
-    print_r($file);
-    echo '<pre>';
-
     if (!is_dir($uploadDir)) {
         mkdir($uploadDir, 0777, true);
     }
@@ -27,7 +23,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $filename = $pathinfo['dirname'] . '/' . $pathinfo['filename'] . "-$date" . '.' . $pathinfo['extension'];
     $filesize = $file['size'];
     $temp = $file['tmp_name'];
-    echo "$filename is in $temp and of Size $filesize";
 
     $check = getimagesize($temp);
 
